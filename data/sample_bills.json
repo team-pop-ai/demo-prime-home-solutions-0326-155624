@@ -1,0 +1,29 @@
+[
+  {
+    "customer_name": "John & Sarah Miller",
+    "address": "1425 Oak Street, Palo Alto, CA 94301",
+    "monthly_kwh": 850,
+    "current_bill_amount": 285.50,
+    "peak_usage": "6pm-9pm weekdays",
+    "utility_company": "PG&E",
+    "rate_plan": "E-TOU-C"
+  },
+  {
+    "customer_name": "David Chen",
+    "address": "2890 Pine Avenue, San Jose, CA 95128", 
+    "monthly_kwh": 1200,
+    "current_bill_amount": 420.75,
+    "peak_usage": "4pm-9pm daily",
+    "utility_company": "PG&E",
+    "rate_plan": "E-TOU-C"
+  },
+  {
+    "customer_name": "Rodriguez Family",
+    "address": "567 Maple Lane, Modesto, CA 95354",
+    "monthly_kwh": 950,
+    "current_bill_amount": 315.25,
+    "peak_usage": "5pm-8pm weekdays",
+    "utility_company": "Modesto Irrigation District",
+    "rate_plan": "Residential"
+  }
+]

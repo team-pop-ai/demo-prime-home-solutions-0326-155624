@@ -1,0 +1,40 @@
+{
+  "sections": {
+    "executive_summary": {
+      "title": "Executive Summary",
+      "content": "Overview of solar solution benefits and key metrics"
+    },
+    "system_specifications": {
+      "title": "System Specifications",
+      "fields": ["system_size_kw", "annual_production_kwh", "panel_brand", "panel_model", "inverter_brand", "inverter_model", "roof_area_used", "installation_method"]
+    },
+    "cost_breakdown": {
+      "title": "Investment Details",
+      "fields": ["gross_system_cost", "federal_tax_credit", "state_incentives", "utility_rebates", "net_system_cost", "cost_per_watt"]
+    },
+    "savings_projection": {
+      "title": "Savings Analysis",
+      "fields": ["year_1_savings", "25_year_savings", "break_even_point", "roi_percentage", "monthly_payment_vs_bill"]
+    },
+    "financing_options": {
+      "title": "Payment Options",
+      "options": ["cash_purchase", "solar_loan", "ppa_lease"],
+      "details": ["terms", "rates", "monthly_payment", "total_cost"]
+    },
+    "installation_timeline": {
+      "title": "Installation Process",
+      "phases": ["permit_approval", "equipment_delivery", "installation", "inspection", "pto_approval"],
+      "duration": "6-8 weeks total"
+    },
+    "warranties_service": {
+      "title": "Warranties & Service",
+      "coverage": ["equipment_warranty", "workmanship_warranty", "production_guarantee", "monitoring_service"]
+    }
+  },
+  "company_info": {
+    "name": "Prime Home Solutions",
+    "license": "C-46 Solar Contractor License #123456",
+    "contact": "Licensed Solar Specialists",
+    "service_area": "Northern California"
+  }
+}

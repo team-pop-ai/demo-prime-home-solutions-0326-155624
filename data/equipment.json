@@ -1,0 +1,56 @@
+[
+  {
+    "type": "panel",
+    "brand": "SunPower",
+    "model": "Maxeon 3",
+    "wattage": 400,
+    "efficiency": 22.6,
+    "cost_per_watt": 1.20,
+    "warranty": "25 years"
+  },
+  {
+    "type": "panel",
+    "brand": "LG",
+    "model": "NeON R",
+    "wattage": 365,
+    "efficiency": 21.1,
+    "cost_per_watt": 0.95,
+    "warranty": "25 years"
+  },
+  {
+    "type": "panel",
+    "brand": "Canadian Solar",
+    "model": "HiKu",
+    "wattage": 330,
+    "efficiency": 19.8,
+    "cost_per_watt": 0.75,
+    "warranty": "20 years"
+  },
+  {
+    "type": "inverter",
+    "brand": "SolarEdge",
+    "model": "SE7600H",
+    "wattage": 7600,
+    "efficiency": 97.6,
+    "cost_per_watt": 0.35,
+    "warranty": "12 years"
+  },
+  {
+    "type": "inverter",
+    "brand": "Enphase",
+    "model": "IQ7PLUS",
+    "wattage": 290,
+    "efficiency": 96.5,
+    "cost_per_watt": 0.42,
+    "warranty": "15 years"
+  },
+  {
+    "type": "inverter",
+    "brand": "SMA",
+    "model": "Sunny Boy",
+    "wattage": 6000,
+    "efficiency": 97.0,
+    "cost_per_watt": 0.30,
+    "warranty": "10 years"
+  }
+]

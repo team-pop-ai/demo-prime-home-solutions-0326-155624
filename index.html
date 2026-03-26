@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prime Home Solutions - AI Operations Dashboard</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Prime Home Solutions - AI Operations Dashboard</h1>
+        <p>Streamline your solar business with AI-powered proposal generation</p>
+    </header>
+
+    <nav class="tab-nav">
+        <button class="tab-btn active" onclick="showTab('proposal')">Proposal Generator</button>
+        <button class="tab-btn" onclick="showTab('pipeline')">Project Pipeline</button>
+        <button class="tab-btn" onclick="showTab('analysis')">Lead Analysis</button>
+        <div class="voice-agent-note">
+            <strong>Voice AI Agent:</strong> Available for live demo - handles inbound and outbound lead qualification calls
+        </div>
+    </nav>
+
+    <main>
+        <!-- Proposal Generator Tab -->
+        <div id="proposal-tab" class="tab-content active">
+            <div class="tab-header">
+                <h2>AI Proposal Generator</h2>
+                <p>Generate professional solar proposals in under 60 seconds</p>
+            </div>
+            
+            <div class="content-grid">
+                <div class="form-section">
+                    <form id="proposal-form">
+                        <h3>Customer Information</h3>
+                        
+                        <label>Customer Name</label>
+                        <input type="text" name="customer_name" required>
+                        
+                        <label>Address</label>
+                        <input type="text" name="address" required>
+                        
+                        <h3>Utility Data</h3>
+                        
+                        <label>Average Monthly kWh Usage</label>
+                        <input type="number" name="monthly_kwh" step="0.1" required>
+                        
+                        <label>Current Monthly Electric Bill ($)</label>
+                        <input type="number" name="current_bill" step="0.01" required>
+                        
+                        <h3>Roof Information</h3>
+                        
+                        <label>Roof Area (sq ft)</label>
+                        <input type="number" name="roof_area" value="800">
+                        
+                        <label>Roof Type</label>
+                        <select name="roof_type">
+                            <option value="Composite Shingle">Composite Shingle</option>
+                            <option value="Tile">Tile</option>
+                            <option value="Metal">Metal</option>
+                            <option value="Flat">Flat</option>
+                        </select>
+                        
+                        <button type="submit" class="generate-btn">
+                            <span class="btn-text">Generate Proposal</span>
+                            <span class="btn-loading hidden">Generating...</span>
+                        </button>
+                    </form>
+                    
+                    <div class="quick-load">
+                        <h4>Quick Demo Data</h4>
+                        <button onclick="loadSampleData(0)">Sample Customer 1</button>
+                        <button onclick="loadSampleData(1)">Sample Customer 2</button>
+                    </div>
+                </div>
+                
+                <div class="results-section">
+                    <div id="proposal-results" class="hidden">
+                        <h3>Generated Proposal</h3>
+                        <div class="system-specs">
+                            <h4>System Overview</h4>
+                            <div id="specs-display"></div>
+                        </div>
+                        <div class="proposal-content">
+                            <pre id="proposal-text"></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project Pipeline Tab -->
+        <div id="pipeline-tab" class="tab-content">
+            <div class="tab-header">
+                <h2>CRM Project Pipeline</h2>
+                <p>Track your solar projects from lead to installation</p>
+            </div>
+            
+            <div class="pipeline-controls">
+                <button onclick="showAddProject()" class="add-btn">Add New Project</button>
+                <button onclick="loadProjects()" class="refresh-btn">Refresh</button>
+            </div>
+            
+            <div id="add-project-form" class="form-modal hidden">
+                <form id="project-form">
+                    <h3>Add New Project</h3>
+                    <label>Customer Name</label>
+                    <input type="text" name="customer_name" required>
+                    <label>Address</label>
+                    <input type="text" name="address" required>
+                    <label>System Size (kW)</label>
+                    <input type="number" name="system_size_kw" step="0.1" required>
+                    <label>Deal Amount ($)</label>
+                    <input type="number" name="deal_amount" step="0.01" required>
+                    <div class="form-actions">
+                        <button type="submit">Add Project</button>
+                        <button type="button" onclick="hideAddProject()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+            
+            <div id="projects-table">
+                <!-- Projects will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Lead Analysis Tab -->
+        <div id="analysis-tab" class="tab-content">
+            <div class="tab-header">
+                <h2>Lead Cost Analysis</h2>
+                <p>Compare lead sources and optimize your marketing spend</p>
+            </div>
+            
+            <div id="analysis-results">
+                <!-- Analysis will be loaded here -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="metrics">
+            <div class="metric">
+                <strong>Average Proposal Time:</strong> <span class="highlight">45 seconds</span>
+            </div>
+            <div class="metric">
+                <strong>Cost Savings vs Manual:</strong> <span class="highlight">85%</span>
+            </div>
+            <div class="metric">
+                <strong>Customer Satisfaction:</strong> <span class="highlight">98%</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sample data for quick loading
+        const sampleBills = [
+            {
+                customer_name: "John & Sarah Miller",
+                address: "1425 Oak Street, Palo Alto, CA 94301",
+                monthly_kwh: 850,
+                current_bill: 285.50
+            },
+            {
+                customer_name: "David Chen",
+                address: "2890 Pine Avenue, San Jose, CA 95128",
+                monthly_kwh: 1200,
+                current_bill: 420.75
+            }
+        ];
+
+        // Tab switching
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabName + '-tab').classList.add('active');
+            event.target.classList.add('active');
+            
+            if (tabName === 'pipeline') {
+                loadProjects();
+            } else if (tabName === 'analysis') {
+                loadAnalysis();
+            }
+        }
+
+        // Load sample data
+        function loadSampleData(index) {
+            const sample = sampleBills[index];
+            const form = document.getElementById('proposal-form');
+            form.customer_name.value = sample.customer_name;
+            form.address.value = sample.address;
+            form.monthly_kwh.value = sample.monthly_kwh;
+            form.current_bill.value = sample.current_bill;
+        }
+
+        // Proposal generation
+        document.getElementById('proposal-form').onsubmit = async function(e) {
+            e.preventDefault();
+            
+            const btnText = document.querySelector('.btn-text');
+            const btnLoading = document.querySelector('.btn-loading');
+            const results = document.getElementById('proposal-results');
+            
+            btnText.classList.add('hidden');
+            btnLoading.classList.remove('hidden');
+            
+            try {
+                const formData = new FormData(this);
+                const response = await fetch('/generate-proposal', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    document.getElementById('specs-display').innerHTML = `
+                        <p><strong>System Size:</strong> ${data.system_specs.size_kw} kW</p>
+                        <p><strong>Annual Production:</strong> ${Math.round(data.system_specs.estimated_annual_production)} kWh</p>
+                        <p><strong>Equipment:</strong> ${data.system_specs.equipment.panels} + ${data.system_specs.equipment.inverter}</p>
+                        <p><strong>Gross Cost:</strong> $${Math.round(data.system_specs.gross_cost).toLocaleString()}</p>
+                        <p><strong>After Tax Credit:</strong> $${Math.round(data.system_specs.net_cost_after_tax_credit).toLocaleString()}</p>
+                    `;
+                    document.getElementById('proposal-text').textContent = data.proposal;
+                    results.classList.remove('hidden');
+                } else {
+                    alert('Error generating proposal: ' + data.detail);
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+            
+            btnText.classList.remove('hidden');
+            btnLoading.classList.add('hidden');
+        };
+
+        // Project management
+        function showAddProject() {
+            document.getElementById('add-project-form').classList.remove('hidden');
+        }
+
+        function hideAddProject() {
+            document.getElementById('add-project-form').classList.add('hidden');
+        }
+
+        document.getElementById('project-form').onsubmit = async function(e) {
+            e.preventDefault();
+            
+            try {
+                const formData = new FormData(this);
+                const response = await fetch('/api/projects', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    hideAddProject();
+                    loadProjects();
+                    this.reset();
+                } else {
+                    alert('Error adding project');
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        };
+
+        async function loadProjects() {
+            try {
+                const response = await fetch('/api/projects');
+                const data = await response.json();
+                
+                const table = document.getElementById('projects-table');
+                table.innerHTML = `
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Address</th>
+                                <th>System Size</th>
+                                <th>Stage</th>
+                                <th>Deal Amount</th>
+                                <th>Created</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${data.projects.map(project => `
+                                <tr>
+                                    <td>${project.customer_name}</td>
+                                    <td>${project.address}</td>
+                                    <td>${project.system_size_kw} kW</td>
+                                    <td><span class="stage-${project.project_stage.toLowerCase()}">${project.project_stage}</span></td>
+                                    <td>$${project.deal_amount.toLocaleString()}</td>
+                                    <td>${new Date(project.created_date).toLocaleDateString()}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+            } catch (error) {
+                console.error('Error loading projects:', error);
+            }
+        }
+
+        async function loadAnalysis() {
+            try {
+                const response = await fetch('/api/lead-analysis');
+                const data = await response.json();
+                
+                const results = document.getElementById('analysis-results');
+                results.innerHTML = `
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <h3>${data.pipeline_metrics.total_projects}</h3>
+                            <p>Active Projects</p>
+                        </div>
+                        <div class="metric-card">
+                            <h3>$${data.pipeline_metrics.total_pipeline_value.toLocaleString()}</h3>
+                            <p>Pipeline Value</p>
+                        </div>
+                        <div class="metric-card">
+                            <h3>$${data.pipeline_metrics.avg_deal_size.toLocaleString()}</h3>
+                            <p>Average Deal Size</p>
+                        </div>
+                    </div>
+                    
+                    <h3>Lead Source Comparison</h3>
+                    <table class="analysis-table">
+                        <thead>
+                            <tr>
+                                <th>Lead Source</th>
+                                <th>Cost per Lead</th>
+                                <th>Close Rate</th>
+                                <th>Cost per Sale</th>
+                                <th>ROI</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${data.lead_sources.map(source => {
+                                const roi = source.source === 'AI Voice Agent' ? 'highlight' : '';
+                                return `
+                                    <tr class="${roi}">
+                                        <td>${source.source}</td>
+                                        <td>$${source.cost_per_lead}</td>
+                                        <td>${(source.close_rate * 100).toFixed(1)}%</td>
+                                        <td>$${source.cost_per_sale}</td>
+                                        <td>${source.cost_per_sale < 100 ? '🔥 Excellent' : source.cost_per_sale < 500 ? '✅ Good' : '⚠️ Poor'}</td>
+                                    </tr>
+                                `;
+                            }).join('')}
+                        </tbody>
+                    </table>
+                `;
+            } catch (error) {
+                console.error('Error loading analysis:', error);
+            }
+        }
+    </script>
+</body>
+</html>

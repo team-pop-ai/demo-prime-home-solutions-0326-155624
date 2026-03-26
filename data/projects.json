@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "customer_name": "Martinez Family",
+    "address": "4521 Elm Street, Fresno, CA 93722",
+    "system_size_kw": 7.2,
+    "project_stage": "Proposal",
+    "deal_amount": 23040,
+    "created_date": "2024-11-15T10:30:00",
+    "equipment_type": "Premium"
+  },
+  {
+    "id": 2,
+    "customer_name": "Jennifer Wong",
+    "address": "892 Pine Avenue, Sacramento, CA 95814",
+    "system_size_kw": 6.8,
+    "project_stage": "Lead",
+    "deal_amount": 21760,
+    "created_date": "2024-11-18T14:45:00",
+    "equipment_type": "Standard"
+  },
+  {
+    "id": 3,
+    "customer_name": "Thompson Residence",
+    "address": "1067 Oak Drive, San Diego, CA 92101",
+    "system_size_kw": 8.5,
+    "project_stage": "Closed",
+    "deal_amount": 27200,
+    "created_date": "2024-10-28T09:15:00",
+    "equipment_type": "Premium"
+  },
+  {
+    "id": 4,
+    "customer_name": "Garcia Construction",
+    "address": "3345 Business Park Way, San Jose, CA 95110",
+    "system_size_kw": 12.4,
+    "project_stage": "Proposal",
+    "deal_amount": 39680,
+    "created_date": "2024-11-20T11:20:00",
+    "equipment_type": "Commercial"
+  },
+  {
+    "id": 5,
+    "customer_name": "Lisa & Mike Chen",
+    "address": "778 Sunset Boulevard, Los Angeles, CA 90028",
+    "system_size_kw": 5.9,
+    "project_stage": "Lead",
+    "deal_amount": 18880,
+    "created_date": "2024-11-22T16:10:00",
+    "equipment_type": "Standard"
+  }
+]
